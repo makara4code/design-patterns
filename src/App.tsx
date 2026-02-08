@@ -1,35 +1,50 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router";
+import { Layout } from "@/components/layout/Layout";
+import HomePage from "@/pages/HomePage";
 
-function App() {
-  const [count, setCount] = useState(0)
+const IntroductionPage = lazy(() => import("@/pages/IntroductionPage"));
+const ModulePatternPage = lazy(() => import("@/pages/patterns/ModulePatternPage"));
+const PrototypePatternPage = lazy(() => import("@/pages/patterns/PrototypePatternPage"));
+const ObserverPatternPage = lazy(() => import("@/pages/patterns/ObserverPatternPage"));
+const SingletonPatternPage = lazy(() => import("@/pages/patterns/SingletonPatternPage"));
+const MvcPatternPage = lazy(() => import("@/pages/patterns/MvcPatternPage"));
+const MvpPatternPage = lazy(() => import("@/pages/patterns/MvpPatternPage"));
+const MvvmPatternPage = lazy(() => import("@/pages/patterns/MvvmPatternPage"));
 
+function NotFound() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="flex flex-col items-center justify-center py-20 space-y-4">
+      <h1 className="text-4xl font-bold">404</h1>
+      <p className="text-muted-foreground">Page not found</p>
+      <Link to="/" className="text-primary underline underline-offset-4 text-sm hover:text-primary/80">
+        Back to Home
+      </Link>
+    </div>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <BrowserRouter>
+      <Suspense>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="introduction" element={<IntroductionPage />} />
+            <Route path="module" element={<ModulePatternPage />} />
+            <Route path="prototype" element={<PrototypePatternPage />} />
+            <Route path="observer" element={<ObserverPatternPage />} />
+            <Route path="singleton" element={<SingletonPatternPage />} />
+            <Route path="mvc" element={<MvcPatternPage />} />
+            <Route path="mvp" element={<MvpPatternPage />} />
+            <Route path="mvvm" element={<MvvmPatternPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
+  );
+}
+
+export default App;

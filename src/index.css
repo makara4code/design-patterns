@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-sans: "Inter", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -121,4 +122,15 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@keyframes flicker-ring {
+  0%, 40%, 70%, 100% { outline-color: var(--flicker-color); }
+  20%, 55%, 80% { outline-color: transparent; }
+}
+
+.animate-flicker-ring {
+  outline: 2px solid var(--flicker-color);
+  outline-offset: 2px;
+  animation: flicker-ring 1.5s ease-in-out;
 }

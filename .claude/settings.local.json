@@ -1,7 +1,16 @@
 {
   "permissions": {
     "allow": [
-      "mcp__plugin_claude-mem_mcp-search__search"
+      "mcp__plugin_claude-mem_mcp-search__search",
+      "Bash(npm install:*)",
+      "Bash(npx shadcn@latest add button card tabs badge separator scroll-area sheet accordion alert -y)",
+      "Bash(npm uninstall:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx vite)",
+      "Bash(curl:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx vite build)"
     ]
   }
 }
